@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Item {
+  id           String        @id @default(uuid())
+  code         String        @unique
+  name         String
+  category     String        @default("Umum")
+  totalQty     Int           @default(0)
+  availableQty Int           @default(0)
+  unit         String        @default("Pcs")
+  location     String?       @default("Gudang Utama")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  transactions Transaction[]
+}
+
+model User {
+  id           String        @id @default(uuid())
+  code         String        @unique
+  name         String
+  department   String?       @default("Staff")
+  phone        String?
+  email        String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  transactions Transaction[]
+}
+
+model Transaction {
+  id           String   @id @default(uuid())
+  itemId       String
+  item         Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  userId       String?
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  type         String   // "PINJAM" or "KEMBALI"
+  qty          Int      @default(1)
+  borrowerName String
+  notes        String?
+  createdAt    DateTime @default(now())
+}

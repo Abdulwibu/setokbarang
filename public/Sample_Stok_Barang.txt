@@ -1,0 +1,7 @@
+KODE,NAMA_BARANG,KATEGORI,JUMLAH,SATUAN,LOKASI
+BRG-2001,Kamera DSLR Canon EOS 1500D,Elektronik,4,Unit,Rak B-1
+BRG-2002,Tripod Takara Video,Aksesori,6,Pcs,Rak B-2
+BRG-2003,Mikrofon Clip-On Boya BY-M1,Aksesori,12,Pcs,Rak B-3
+BRG-2004,Lampu Studio Softbox Godox,Elektronik,3,Set,Rak A-4
+BRG-2005,Memori SanDisk Extreme 64GB,Aksesori,15,Pcs,Laci 2
+BRG-2006,Drone DJI Mini 2 SE,Elektronik,2,Unit,Rak A-1
